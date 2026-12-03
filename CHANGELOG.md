@@ -23,6 +23,13 @@ and the project follows [Semantic Versioning](https://semver.org/).
   the full grace after the window, dialog or not. The alert line itself
   is unchanged.
 
+## [0.19.2] - 2026-12-02
+
+### Changed
+
+- **Gateway 10.50.1i** (from 10.50.1h), IBKR's current `stable` build.
+  The Ubuntu 26.04 base image is pinned at its current digest.
+
 ## [0.19.1] - 2026-11-28
 
 ### Fixed
