@@ -4,7 +4,14 @@ All notable changes to `ibg-controller` are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.20.1] - 2026-12-08
+
+### Changed
+
+- **Gateway 10.50.1j** (from 10.50.1i), IBKR's current `stable` build.
+  The Ubuntu 26.04 base image is pinned at its current digest.
+
+## [0.20.0] - 2026-12-08
 
 ### Changed
 
@@ -22,6 +29,14 @@ and the project follows [Semantic Versioning](https://semver.org/).
   the dialog. An outage that began inside the reset window still waits
   the full grace after the window, dialog or not. The alert line itself
   is unchanged.
+
+  The grace is skipped at most once an hour per mode. If the relaunched
+  Gateway logs in, reads connected and drops behind the dialog again
+  within the hour, that outage waits the grace as before, and an INFO
+  line says so (`... refused its saved session again within the hour;
+  waiting out UPSTREAM_DOWN_GRACE_SECONDS this time`). Without the limit
+  a refusal that keeps coming back would be answered with a full login
+  every few minutes.
 
 ## [0.19.2] - 2026-12-02
 
